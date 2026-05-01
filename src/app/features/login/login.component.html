@@ -1,0 +1,131 @@
+<section class=" min-h-screen flex items-center justify-center p-4 font-sans">
+    <div class="container max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12">
+
+        <div class="lg:w-1/2 space-y-6">
+            <h1 class="text-mainColor text-6xl font-bold tracking-tighter">Route Posts</h1>
+            <p class="text-2xl text-gray-700 leading-tight">
+                Connect with friends and the world around you on Route Posts.
+            </p>
+
+            <div class="bg-white p-8 rounded-2xl border border-blue-100 shadow-sm space-y-4 max-w-lg">
+                <span class="text-mainColor font-bold text-xs tracking-widest uppercase">About Route Academy</span>
+                <h2 class="text-xl font-bold text-gray-800 leading-snug">Egypt's Leading IT Training Center Since 2012
+                </h2>
+                <p class="text-gray-500 text-sm leading-relaxed">
+                    Route Academy is the premier IT training center in Egypt, established in 2012...
+                </p>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="border border-blue-50 p-3 rounded-lg text-center lg:text-left">
+                        <div class="font-bold text-mainColor">2012</div>
+                        <div class="text-[9px] text-gray-400 uppercase font-semibold">Founded</div>
+                    </div>
+                    <div class="border border-blue-50 p-3 rounded-lg text-center lg:text-left">
+                        <div class="font-bold text-mainColor">40K+</div>
+                        <div class="text-[9px] text-gray-400 uppercase font-semibold">Graduates</div>
+                    </div>
+                    <div class="border border-blue-50 p-3 rounded-lg text-center lg:text-left">
+                        <div class="font-bold text-mainColor">50+</div>
+                        <div class="text-[9px] text-gray-400 uppercase font-semibold">Partner Companies</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:w-[450px] w-full">
+            <div class="bg-white p-6 rounded-2xl shadow-2xl border border-gray-100">
+
+                <div class="flex bg-gray-100 p-1 rounded-xl mb-6">
+
+                    <a routerLink="/login" routerLinkActive="bg-white text-mainColor font-bold shadow-sm"
+                        class="w-1/2 py-2 text-center text-gray-500 font-medium rounded-lg transition-all cursor-pointer">
+                        Login
+                    </a>
+
+                    <a routerLink="/register" routerLinkActive="bg-white text-mainColor font-bold shadow-sm"
+                        class="w-1/2 py-2 text-center text-gray-500 font-medium rounded-lg transition-all cursor-pointer">
+                        Register
+                    </a>
+
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-gray-900">Log in to Route Posts</h3>
+                    <p class="text-gray-400 text-sm">Log in and continue your social journey.</p>
+                </div>
+
+                <form [formGroup]="loginForm" (ngSubmit)="submitForm()" class="space-y-4">
+
+
+
+
+
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"><i
+                                class="fas fa-envelope"></i></span>
+                        <input formControlName="login" type="email" placeholder="Email or username"
+                            class="w-full pl-12 pr-4 py-3 bg-[#f8fafc] border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+
+                    @if (loginForm.get('login')?.invalid && loginForm.get('login')?.touched) {
+                    <div class="flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+                        role="alert">
+                        <span class="sr-only">Danger</span>
+                        <div>
+                            <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+                                @if (loginForm.get('login')?.hasError('required')) {<li>Email or username is required.
+                                </li>}
+                                @else if (loginForm.get('login')?.hasError('minlength')) {<li>Must be at least 3
+                                    characters</li>}
+
+                            </ul>
+                        </div>
+                    </div>
+                    }
+
+
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"><i
+                                class="fas fa-lock"></i></span>
+                        <input #pass formControlName="password" type="password" placeholder="Password"
+                            class="w-full pl-12 pr-4 py-3 bg-[#f8fafc] border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+
+                            <span (click)="showPassword(pass)"
+                            class="absolute top-1/2 end-4 -translate-y-1/2 cursor-pointer text-gray-500"
+                            ><i [class]="pass.type==='password'?'fa-eye-slash':'fa-eye'" class="fas "></i></span>
+                    </div>
+
+                    @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+                    <div class="flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+                        role="alert">
+                        <span class="sr-only">Danger</span>
+                        <div>
+                            <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+                                @if (loginForm.get('password')?.hasError('required')) {<li>Password is required.</li>}
+                                @else if (loginForm.get('password')?.hasError('pattern')) {<li>Must contain at least 8
+                                    chars, 1 uppercase, 1 lowercase, 1 number, and 1 special</li>}
+
+                            </ul>
+                        </div>
+                    </div>
+                    }
+
+
+
+                    <button type="submit"
+                        class="w-full bg-mainColor text-white font-bold py-3 rounded-xl hover:bg-blue-900 transition-all disabled:opacity-50 disabled:cursor-not-allowed mt-2">
+                        Log In
+                        @if (loading) {
+                        <i class="fas fa-spinner fa-spin"></i>
+                        }
+                    </button>
+                    @if (msgError) {
+                    <p class="text-center text-red-800 p-2 bg-red-300 rounded w-1/2 mx-auto">{{msgError}}</p>
+                    }
+
+                    
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
